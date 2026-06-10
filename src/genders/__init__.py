@@ -9,7 +9,7 @@ __version__ = '0.5.0'
 
 import sys
 if sys.version_info[0] < 3 and sys.version_info[1] < 5:
-    raise NotImplementedError, 'This module requires Python 2.5 or later'
+    raise NotImplementedError('This module requires Python 2.5 or later')
 
 import ctypes
 from ctypes import CDLL, c_char_p, pointer, byref
@@ -19,7 +19,7 @@ from ctypes import *
 genders_library_file = find_library('genders')
 
 if not genders_library_file:
-    raise NotImplementedError, 'Unable to find genders library'
+    raise NotImplementedError('Unable to find genders library')
 
 libgenders = CDLL(genders_library_file)
 

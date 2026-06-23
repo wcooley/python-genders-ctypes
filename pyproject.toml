@@ -8,7 +8,7 @@ authors = [
     {name = "Wil Cooley", email = "wcooley@nakedape.cc"}
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "pytest",
 ]

@@ -3,7 +3,7 @@ name = "genders-python"
 version = "0.5.0"
 requires-python = ">=3.10"
 dependencies = []
-license = "GPL"
+license = "MIT"
 authors = [
     {name = "Wil Cooley", email = "wcooley@nakedape.cc"}
 ]

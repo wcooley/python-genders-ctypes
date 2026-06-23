@@ -7,18 +7,6 @@ from genders.libgenders import attrlist_t, libgenders, nodelist_t, vallist_t
 
 
 @pytest.fixture
-def genders_file(tmp_path):
-    """Create a dummy genders file for testing."""
-    content = """
-    node1 attr1=val1,attr2=val2
-    node2 attr1=val3,attr3=val4
-    """
-    genders_file = tmp_path / "genders"
-    genders_file.write_text(content)
-    return str(genders_file)
-
-
-@pytest.fixture
 def handle():
     """Create and destroy a genders handle."""
     h = libgenders.genders_handle_create()

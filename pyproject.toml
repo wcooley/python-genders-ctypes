@@ -10,5 +10,6 @@ authors = [
 
 [dependency-groups]
 dev = [
+    "ipython>=8.39.0",
     "pytest",
 ]

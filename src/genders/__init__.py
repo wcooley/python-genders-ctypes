@@ -2,11 +2,6 @@
 
 """ctypes-based interface to the Genders library"""
 
-__author__ = "Wil Cooley"
-__email__ = "wcooley@nakedape.cc"
-__license__ = "GPL2"
-__version__ = "0.5.0"
-
 from ctypes import byref, c_char_p, create_string_buffer
 from pathlib import Path
 

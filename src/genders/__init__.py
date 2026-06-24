@@ -27,17 +27,18 @@ def ensure_bytes_maybe(param: str | bytes | None) -> bytes | None:
     if type(param) is str:
         param = param.encode()
     else:
-        raise ValueError('`param` must be bytes, str or None')
+        raise ValueError("`param` must be bytes, str or None")
     return param
 
-def ensure_str_maybe(param: str | bytes | None ) -> str | None:
+
+def ensure_str_maybe(param: str | bytes | None) -> str | None:
     """Ensure that `param` is str or None."""
     if param is None or type(param) is str:
         return param
     if type(param) is bytes:
         param = param.decode()
     else:
-        raise ValueError('`param` must be bytes, str or None')
+        raise ValueError("`param` must be bytes, str or None")
     return param
 
 
@@ -117,7 +118,8 @@ class Genders(object):
     def get_attrlist(self) -> tuple[attrlist_t, int]:
         attrlist_ptr = attrlist_t()
         attrlist_cnt = libgenders.genders_attrlist_create(
-                self._handle, byref(attrlist_ptr))
+            self._handle, byref(attrlist_ptr)
+        )
         return attrlist_ptr, attrlist_cnt
 
     def clear_attrlist(self, attrlist):
@@ -126,7 +128,8 @@ class Genders(object):
     def get_vallist(self) -> tuple[vallist_t, int]:
         vallist_ptr = vallist_t()
         vallist_cnt = libgenders.genders_vallist_create(
-                self._handle, byref(vallist_ptr))
+            self._handle, byref(vallist_ptr)
+        )
         return vallist_ptr, vallist_cnt
 
     def clear_vallist(self, vallist):
@@ -157,8 +160,7 @@ class Genders(object):
         )
         return [ensure_str_maybe(nodelist_ptr[i]) for i in range(rc)]
 
-
-    def getattr(self, node=None) -> dict[str|None, str|None]:
+    def getattr(self, node=None) -> dict[str | None, str | None]:
         node = ensure_bytes_maybe(node)
         attrlist_ptr, attrlist_cnt = self.get_attrlist()
         vallist_ptr, _ = self.get_vallist()
@@ -178,12 +180,10 @@ class Genders(object):
         )
         return {ensure_str_maybe(attrlist_ptr[i]) for i in range(rc)}
 
-
     def getattr_all(self) -> set(str):
         attrlist_ptr, attrlist_cnt = self.get_attrlist()
         rc = libgenders.genders_getattr_all(self._handle, attrlist_ptr, attrlist_cnt)
         return {ensure_str_maybe(attrlist_ptr[i]) for i in range(rc)}
-
 
     def testattr(self, node, attr) -> str | None:
         """Returns the value of the attr for the node.
@@ -201,14 +201,12 @@ class Genders(object):
         else:
             return
 
-
     def testattrval(self, node, attr, val=None) -> bool:
         node = ensure_bytes_maybe(node)
         attr = ensure_bytes_maybe(attr)
         val = ensure_bytes_maybe(val)
         rc = libgenders.genders_testattrval(self._handle, node, attr, val)
         return rc == 1
-
 
     def isnode(self, node):
         node = ensure_bytes_maybe(node)

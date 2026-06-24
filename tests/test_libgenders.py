@@ -155,9 +155,7 @@ def test_getattr_attrs_and_vars(loaded_handle):
         loaded_handle, byref(attrlist_ptr)
     )
     vallist_ptr = vallist_t()
-    vallist_cnt = libgenders.genders_vallist_create(
-        loaded_handle, byref(vallist_ptr)
-    )
+    vallist_cnt = libgenders.genders_vallist_create(loaded_handle, byref(vallist_ptr))
     rc = libgenders.genders_getattr(
         loaded_handle, attrlist_ptr, vallist_ptr, attrlist_cnt, b"node1"
     )
@@ -167,8 +165,8 @@ def test_getattr_attrs_and_vars(loaded_handle):
     assert b"val1" in vallist_ptr
     assert b"val2" in vallist_ptr
 
-    attrvals = { attrlist_ptr[i]: vallist_ptr[i] for i in range(rc) }
-    assert attrvals == { b"attr1": b"val1", b"attr2": b"val2" }
+    attrvals = {attrlist_ptr[i]: vallist_ptr[i] for i in range(rc)}
+    assert attrvals == {b"attr1": b"val1", b"attr2": b"val2"}
 
 
 def test_getattr_all(loaded_handle):
@@ -179,7 +177,9 @@ def test_getattr_all(loaded_handle):
     rc = libgenders.genders_getattr_all(loaded_handle, attrlist_ptr, attrlist_cnt)
     assert rc == 4
 
-    assert {"attr1", "attr2", "attr3", "attr_exists"} == {attrlist_ptr[i].decode() for i in range(rc)}
+    assert {"attr1", "attr2", "attr3", "attr_exists"} == {
+        attrlist_ptr[i].decode() for i in range(rc)
+    }
 
 
 def test_is_node(loaded_handle):
@@ -221,12 +221,14 @@ def test_testattr(loaded_handle):
 
 def test_testattr_with_val(loaded_handle):
     """Test testing for an attribute on a node, retrieving the value."""
-    max_attr = libgenders.genders_getmaxattrlen(loaded_handle)+1
+    max_attr = libgenders.genders_getmaxattrlen(loaded_handle) + 1
     val = create_string_buffer(max_attr)
     rc = libgenders.genders_testattr(loaded_handle, b"node1", b"attr1", val, max_attr)
     assert rc == 1
     assert val.value.decode() == "val1"
-    rc = libgenders.genders_testattr(loaded_handle, b"node1", b"no_such_attr", val, max_attr)
+    rc = libgenders.genders_testattr(
+        loaded_handle, b"node1", b"no_such_attr", val, max_attr
+    )
     assert rc == 0
 
 
@@ -239,4 +241,3 @@ def test_testattrval(loaded_handle):
     assert rc == 0
     rc = libgenders.genders_testattrval(loaded_handle, b"node1", b"no_such_attr", None)
     assert rc == 0
-

@@ -94,8 +94,9 @@ def test_getattr_attrs_and_vals(genders_db):
 def test_getattrs_only(genders_db):
     assert genders_db.getattrs_only("node1") == {"attr1", "attr2"}
 
+
 def test_getattr_all(genders_db):
-    assert genders_db.getattr_all() == { "attr1", "attr2", "attr3", "attr_exists"}
+    assert genders_db.getattr_all() == {"attr1", "attr2", "attr3", "attr_exists"}
 
 
 def test_testattr(genders_db):
@@ -111,4 +112,3 @@ def test_testattrval(genders_db):
     assert genders_db.testattrval("node1", "attr1")
     assert not genders_db.testattrval("node1", "attr1", "not_val1")
     assert not genders_db.testattrval("node1", "no_such_attr")
-

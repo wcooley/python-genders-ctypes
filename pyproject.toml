@@ -2,12 +2,34 @@
 name = "genders-ctypes"
 description = "ctypes-based interface to the Genders host configuration database library."
 version = "1.0.0"
+keywords = [ "genders", "ctypes", "host", "cmdb", "database"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
+]
 requires-python = ">=3.10"
 dependencies = []
 license = "MIT"
 authors = [
     {name = "Wil Cooley", email = "wcooley@nakedape.cc"}
 ]
+
+[project.urls]
+homepage = "https://github.com/wcooley/python-genders-ctypes"
+repository = "https://github.com/wcooley/python-genders-ctypes"
+
 
 [dependency-groups]
 dev = [

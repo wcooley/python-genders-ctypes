@@ -1,13 +1,10 @@
 from ctypes import (
     CDLL,
-    c_char,
+    POINTER,
+    c_bool,
     c_char_p,
     c_int,
-    pointer,
-    byref,
     c_void_p,
-    c_bool,
-    POINTER,
 )
 from ctypes.util import find_library
 
@@ -68,7 +65,6 @@ define_prototype(
 define_prototype(
     libgenders.genders_getattr,
     c_int,
-    # genders_t handle, char *attrs[], char *vals[], int len, const char *node);
     genders_t,
     attrlist_t,
     vallist_t,
@@ -78,19 +74,22 @@ define_prototype(
 define_prototype(
     libgenders.genders_getattr_all,
     c_int,
-    # genders_t handle, char *attrs[], int len)
     genders_t,
     attrlist_t,
     c_int,
 )
 define_prototype(
-    libgenders.genders_testattr, c_int, genders_t, c_char_p, c_char_p, c_char_p
+    libgenders.genders_testattr, c_int, genders_t, c_char_p, c_char_p, c_char_p, c_int
+)
+define_prototype(
+    libgenders.genders_testattrval, c_int, genders_t, c_char_p, c_char_p, c_char_p
 )
 define_prototype(
     libgenders.genders_query, c_int, genders_t, nodelist_t, c_int, c_char_p
 )
 define_prototype(libgenders.genders_isnode, c_bool, genders_t, c_char_p)
 define_prototype(libgenders.genders_isattr, c_bool, genders_t, c_char_p)
+define_prototype(libgenders.genders_isattrval, c_bool, genders_t, c_char_p, c_char_p)
 
 
 def errcheck(result, func, args):

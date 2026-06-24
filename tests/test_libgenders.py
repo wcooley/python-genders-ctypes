@@ -1,4 +1,4 @@
-from ctypes import POINTER, c_char_p, create_string_buffer, pointer, byref
+from ctypes import byref, create_string_buffer
 
 import pytest
 
@@ -47,7 +47,7 @@ def test_get_numnodes(loaded_handle):
 def test_get_numattrs(loaded_handle):
     """Test getting the number of attributes."""
     numattrs = libgenders.genders_getnumattrs(loaded_handle)
-    assert numattrs == 3
+    assert numattrs == 4
 
 
 ### Functions dealing with complex data
@@ -72,7 +72,7 @@ def test_nodelist_create_and_destroy(loaded_handle):
 def test_attrlist_create_and_clear(loaded_handle):
     attrlist_ptr = attrlist_t()
     rc = libgenders.genders_attrlist_create(loaded_handle, byref(attrlist_ptr))
-    assert rc == 3
+    assert rc == 4
     rc = libgenders.genders_attrlist_clear(loaded_handle, attrlist_ptr)
     assert rc == 0
 
@@ -80,7 +80,7 @@ def test_attrlist_create_and_clear(loaded_handle):
 def test_attrlist_create_and_destroy(loaded_handle):
     attrlist_ptr = attrlist_t()
     rc = libgenders.genders_attrlist_create(loaded_handle, byref(attrlist_ptr))
-    assert rc == 3
+    assert rc == 4
     rc = libgenders.genders_attrlist_destroy(loaded_handle, attrlist_ptr)
     assert rc == 0
 
@@ -88,13 +88,13 @@ def test_attrlist_create_and_destroy(loaded_handle):
 def test_vallist_create(loaded_handle):
     vallist_ptr = vallist_t()
     rc = libgenders.genders_vallist_create(loaded_handle, byref(vallist_ptr))
-    assert rc == 3
+    assert rc == 4
 
 
 def test_vallist_create_and_clear(loaded_handle):
     vallist_ptr = vallist_t()
     rc = libgenders.genders_vallist_create(loaded_handle, byref(vallist_ptr))
-    assert rc == 3
+    assert rc == 4
     rc = libgenders.genders_vallist_clear(loaded_handle, vallist_ptr)
     assert rc == 0
 
@@ -102,7 +102,7 @@ def test_vallist_create_and_clear(loaded_handle):
 def test_vallist_create_and_destroy(loaded_handle):
     vallist_ptr = vallist_t()
     rc = libgenders.genders_vallist_create(loaded_handle, byref(vallist_ptr))
-    assert rc == 3
+    assert rc == 4
     rc = libgenders.genders_vallist_destroy(loaded_handle, vallist_ptr)
     assert rc == 0
 
@@ -134,7 +134,7 @@ def test_getnodes(loaded_handle):
     assert "node1" in nodelist
 
 
-def test_getattr(loaded_handle):
+def test_getattr_attrs_only(loaded_handle):
     """Test getting attributes for a node."""
     attrlist_ptr = attrlist_t()
     attrlist_cnt = libgenders.genders_attrlist_create(
@@ -148,15 +148,38 @@ def test_getattr(loaded_handle):
     assert b"attr2" in attrlist_ptr
 
 
+def test_getattr_attrs_and_vars(loaded_handle):
+    """Test getting attributes for a node."""
+    attrlist_ptr = attrlist_t()
+    attrlist_cnt = libgenders.genders_attrlist_create(
+        loaded_handle, byref(attrlist_ptr)
+    )
+    vallist_ptr = vallist_t()
+    vallist_cnt = libgenders.genders_vallist_create(
+        loaded_handle, byref(vallist_ptr)
+    )
+    rc = libgenders.genders_getattr(
+        loaded_handle, attrlist_ptr, vallist_ptr, attrlist_cnt, b"node1"
+    )
+    assert rc == 2
+    assert b"attr1" in attrlist_ptr
+    assert b"attr2" in attrlist_ptr
+    assert b"val1" in vallist_ptr
+    assert b"val2" in vallist_ptr
+
+    attrvals = { attrlist_ptr[i]: vallist_ptr[i] for i in range(rc) }
+    assert attrvals == { b"attr1": b"val1", b"attr2": b"val2" }
+
+
 def test_getattr_all(loaded_handle):
     attrlist_ptr = attrlist_t()
     attrlist_cnt = libgenders.genders_attrlist_create(
         loaded_handle, byref(attrlist_ptr)
     )
     rc = libgenders.genders_getattr_all(loaded_handle, attrlist_ptr, attrlist_cnt)
-    assert rc == 3
+    assert rc == 4
 
-    assert {"attr1", "attr2", "attr3"} == {attrlist_ptr[i].decode() for i in range(rc)}
+    assert {"attr1", "attr2", "attr3", "attr_exists"} == {attrlist_ptr[i].decode() for i in range(rc)}
 
 
 def test_is_node(loaded_handle):
@@ -171,7 +194,12 @@ def test_is_attr(loaded_handle):
     assert libgenders.genders_isattr(loaded_handle, b"noattr") is False
 
 
-# @pytest.mark.xfail
+def test_is_attrval(loaded_handle):
+    """Test checking if an attribute-value pair exists."""
+    assert libgenders.genders_isattrval(loaded_handle, b"attr1", b"val1") is True
+    assert libgenders.genders_isattrval(loaded_handle, b"attr1", b"noval") is False
+
+
 def test_query(loaded_handle):
     """Test querying for nodes."""
     nodelist_ptr = nodelist_t()
@@ -185,7 +213,30 @@ def test_query(loaded_handle):
 
 def test_testattr(loaded_handle):
     """Test testing for an attribute on a node."""
-    rc = libgenders.genders_testattr(loaded_handle, b"node1", b"attr1", None)
+    rc = libgenders.genders_testattr(loaded_handle, b"node1", b"attr1", None, 0)
     assert rc == 1
-    rc = libgenders.genders_testattr(loaded_handle, b"node1", b"attr3", None)
+    rc = libgenders.genders_testattr(loaded_handle, b"node1", b"no_attr", None, 0)
     assert rc == 0
+
+
+def test_testattr_with_val(loaded_handle):
+    """Test testing for an attribute on a node, retrieving the value."""
+    max_attr = libgenders.genders_getmaxattrlen(loaded_handle)+1
+    val = create_string_buffer(max_attr)
+    rc = libgenders.genders_testattr(loaded_handle, b"node1", b"attr1", val, max_attr)
+    assert rc == 1
+    assert val.value.decode() == "val1"
+    rc = libgenders.genders_testattr(loaded_handle, b"node1", b"no_such_attr", val, max_attr)
+    assert rc == 0
+
+
+def test_testattrval(loaded_handle):
+    rc = libgenders.genders_testattrval(loaded_handle, b"node1", b"attr1", b"val1")
+    assert rc == 1
+    rc = libgenders.genders_testattrval(loaded_handle, b"node1", b"attr1", None)
+    assert rc == 1
+    rc = libgenders.genders_testattrval(loaded_handle, b"node1", b"attr1", b"not_val1")
+    assert rc == 0
+    rc = libgenders.genders_testattrval(loaded_handle, b"node1", b"no_such_attr", None)
+    assert rc == 0
+

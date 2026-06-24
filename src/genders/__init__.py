@@ -172,7 +172,7 @@ class Genders(object):
             for i in range(rc)
         }
 
-    def getattrs_only(self, node=None) -> set(str):
+    def getattrs_only(self, node=None) -> set[str]:
         node = ensure_bytes_maybe(node)
         attrlist_ptr, attrlist_cnt = self.get_attrlist()
         rc = libgenders.genders_getattr(
@@ -180,7 +180,7 @@ class Genders(object):
         )
         return {ensure_str_maybe(attrlist_ptr[i]) for i in range(rc)}
 
-    def getattr_all(self) -> set(str):
+    def getattr_all(self) -> set[str]:
         attrlist_ptr, attrlist_cnt = self.get_attrlist()
         rc = libgenders.genders_getattr_all(self._handle, attrlist_ptr, attrlist_cnt)
         return {ensure_str_maybe(attrlist_ptr[i]) for i in range(rc)}

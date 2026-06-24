@@ -7,7 +7,7 @@ __email__ = "wcooley@nakedape.cc"
 __license__ = "GPL2"
 __version__ = "0.5.0"
 
-from ctypes import byref, c_char_p, create_string_buffer, pointer
+from ctypes import byref, c_char_p, create_string_buffer
 from pathlib import Path
 
 from genders.exceptions import *
@@ -71,7 +71,7 @@ class Genders(object):
         libgenders.genders_handle_destroy(self._handle)
 
     def load_data(self, genders_file):
-        if type(genders_file) != bytes:
+        if not isinstance(genders_file, bytes):
             genders_file = str(genders_file).encode()
         libgenders.genders_load_data(self._handle, genders_file)
 

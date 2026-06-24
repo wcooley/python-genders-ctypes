@@ -155,7 +155,7 @@ def test_getattr_attrs_and_vars(loaded_handle):
         loaded_handle, byref(attrlist_ptr)
     )
     vallist_ptr = vallist_t()
-    vallist_cnt = libgenders.genders_vallist_create(loaded_handle, byref(vallist_ptr))
+    libgenders.genders_vallist_create(loaded_handle, byref(vallist_ptr))
     rc = libgenders.genders_getattr(
         loaded_handle, attrlist_ptr, vallist_ptr, attrlist_cnt, b"node1"
     )

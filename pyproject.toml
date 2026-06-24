@@ -1,6 +1,7 @@
 [project]
-name = "genders-python"
-version = "0.5.0"
+name = "genders-ctypes"
+description = "ctypes-based interface to the Genders host configuration database library."
+version = "1.0.0"
 requires-python = ">=3.10"
 dependencies = []
 license = "MIT"

@@ -42,7 +42,7 @@ def ensure_str_maybe(param: str | bytes | None) -> str | None:
     return param
 
 
-class Genders(object):
+class Genders:
     _handle: genders_t = None
     genders_file: Path
 

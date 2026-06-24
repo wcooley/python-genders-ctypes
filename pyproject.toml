@@ -1,0 +1,15 @@
+[project]
+name = "genders-python"
+version = "0.5.0"
+requires-python = ">=3.10"
+dependencies = []
+license = "MIT"
+authors = [
+    {name = "Wil Cooley", email = "wcooley@nakedape.cc"}
+]
+
+[dependency-groups]
+dev = [
+    "ipython>=8.39.0",
+    "pytest",
+]

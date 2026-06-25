@@ -1,6 +1,7 @@
+*.egg-info/
+*.lock
 *.pyc
 .*.swp
 .idea/
 .venv/
-*.lock
-*.egg-info/
+build/
